@@ -2,10 +2,11 @@ import { IFoodItemsResponseSchema } from "@/api/foodItems/foodItems-api.type";
 import { useDeleteFoodItemMutation } from "@/api/foodItems/foodItems.mutation";
 import { useGetAllFoodItems } from "@/api/foodItems/foodItems.queries";
 import { QUERY_KEYS } from "@/constants/queryKeys";
+import useDebouncedValue from "@/hooks/useDebouncedValue";
 import queryClient from "@/lib/queryClient";
 import { handleSuccessToast } from "@/lib/toast";
 import { IPaginationResponseSchema } from "@/types/global-api.type";
-import { useDeferredValue, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const PAGE_SIZE = 8;
@@ -23,7 +24,7 @@ export const useFoodItemsListing = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchValue, setSearchValue] = useState("");
 
-  const deferredSearchValue = useDeferredValue(searchValue.trim());
+  const debouncedSearchValue = useDebouncedValue(searchValue.trim());
 
   const pageFromUrl = Number(searchParams.get("page"));
 
@@ -33,7 +34,9 @@ export const useFoodItemsListing = () => {
   const query = useGetAllFoodItems({
     page: String(page),
     per_page: String(PAGE_SIZE),
-    searchParams: deferredSearchValue ? { q: deferredSearchValue } : undefined,
+    searchParams: debouncedSearchValue
+      ? { q: debouncedSearchValue }
+      : undefined,
   });
 
   const deleteFoodItemMutation = useDeleteFoodItemMutation();
@@ -42,8 +45,8 @@ export const useFoodItemsListing = () => {
 
   const paginationData = query.data ?? EMPTY_PAGINATION;
 
-  const emptyMessage = deferredSearchValue
-    ? `No food items match “${deferredSearchValue}”.`
+  const emptyMessage = debouncedSearchValue
+    ? `No food items match “${debouncedSearchValue}”.`
     : "No food items have been added yet.";
 
   const handleSearchChange = (value: string) => {
@@ -65,7 +68,6 @@ export const useFoodItemsListing = () => {
 
   return {
     searchValue,
-    deferredSearchValue,
     page,
     items,
     paginationData,
