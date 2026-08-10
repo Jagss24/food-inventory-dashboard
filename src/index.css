@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-primary: oklch(0.55 0.13 158);
+  --color-primary-hover: oklch(0.48 0.13 158);
+  --color-primary-subtle: oklch(0.95 0.03 158);
+  --color-primary-foreground: oklch(0.99 0.005 120);
+
+  /* Backgrounds */
+  --color-background: oklch(0.985 0.008 95);
+  --color-surface: oklch(1 0 0);
+  --color-surface-muted: oklch(0.965 0.01 95);
+
+  /* Text */
+  --color-text-primary: oklch(0.26 0.02 155);
+  --color-text-secondary: oklch(0.48 0.015 155);
+  --color-text-muted: oklch(0.62 0.012 155);
+
+  /* Borders */
+  --color-border: oklch(0.912 0.01 120);
+  --color-border-strong: oklch(0.85 0.012 120);
+  --color-ring: oklch(0.55 0.13 158);
+
+  /* Semantic */
+  --color-success: oklch(0.52 0.12 156);
+  --color-success-subtle: oklch(0.95 0.035 156);
+
+  --color-warning: oklch(0.55 0.13 72);
+  --color-warning-subtle: oklch(0.955 0.045 82);
+
+  --color-danger: oklch(0.52 0.19 22);
+  --color-danger-subtle: oklch(0.955 0.03 22);
+  --color-danger-foreground: oklch(0.99 0 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
